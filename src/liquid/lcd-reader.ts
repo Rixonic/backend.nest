@@ -157,6 +157,7 @@ interface Framing {
  * una entrada acá (corrimiento = cuánto se movió la ventana) y un fixture.
  */
 const FRAMINGS: Framing[] = [
+  { dx: -148, dy: -89 }, // desde el 15/12/2026 (cámara movida otra vez: corrida, zoom ~1,03 e inclinada ~1,4°)
   { dx: -216, dy: -90 }, // desde el 03/10/2026 (cámara golpeada durante una recarga)
   { dx: 0, dy: 0 }, // encuadre original (24/09/2026), el de la calibración
 ];

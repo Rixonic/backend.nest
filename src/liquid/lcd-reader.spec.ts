@@ -55,6 +55,9 @@ describe('readLcd', () => {
     // superior y el marco está inclinado ~0,9°; el flanco superior de `a`
     // pisaba la carcasa y el 4 se leía 9 (5619, válido pero incorrecto).
     ['lcd-5614-moved.jpg', 5614],
+    // Cámara movida el 15/12/2026 (-148, -89), zoom ~1,03 e inclinada ~1,4°;
+    // de noche, sombras de persiana a la izquierda.
+    ['lcd-3494-moved-dec.jpg', 3494],
   ])('lee el nivel del snapshot real %s', (file, expected) => {
     const r = readLcd(load(file));
     expect(r.error).toBeUndefined();
