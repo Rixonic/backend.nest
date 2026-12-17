@@ -25,6 +25,9 @@ import { WaterMonitorModule } from './water/water.module';
 import { OxygenModule } from './services/oxigeno/oxigeno.module';
 import { Co2Module } from './services/co2/co2.module';
 import { Co2Sensor, Co2Reading } from './co2/co2.entity';
+import { UpsModule } from './services/ups/ups.module';
+import { UpsReading } from './ups/ups.entity';
+import { UpsMonitorModule } from './ups-monitor/ups-monitor.module';
 import { OxygenMonitorModule } from './oxygen/oxygen.module';
 import { Co2MonitorModule } from './co2-monitor/co2-monitor.module';
 import { FuelMonitorModule } from './fuel/fuel-monitor.module';
@@ -53,7 +56,7 @@ import { MonitorModule } from './monitor/monitor.module';
           username: db.username,
           password: db.password,
           database: db.database,
-          entities: [NurserySensor, LaboratorySensor, FarmacySensor, SystemSensor, NurserySensorReading, LaboratorySensorReading, FarmacySensorReading, SystemSensorReading, TankSensorReading, CisternaSensorReading, OxygenSensor, OxygenReading, OxygenLiquidReading, Co2Sensor, Co2Reading],
+          entities: [NurserySensor, LaboratorySensor, FarmacySensor, SystemSensor, NurserySensorReading, LaboratorySensorReading, FarmacySensorReading, SystemSensorReading, TankSensorReading, CisternaSensorReading, OxygenSensor, OxygenReading, OxygenLiquidReading, Co2Sensor, Co2Reading, UpsReading],
           autoLoadEntities: false,
           synchronize: false,
         };
@@ -93,6 +96,7 @@ import { MonitorModule } from './monitor/monitor.module';
     WaterModule,
     OxygenModule,
     Co2Module,
+    UpsModule,
     // Integración de adquisición y alertas (ex Node-RED)
     EventsModule,
     AcquisitionModule,
@@ -102,6 +106,7 @@ import { MonitorModule } from './monitor/monitor.module';
     WaterMonitorModule,
     OxygenMonitorModule,
     Co2MonitorModule,
+    UpsMonitorModule,
     FuelMonitorModule,
     LiquidMonitorModule,
     MonitorModule,

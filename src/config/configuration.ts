@@ -62,6 +62,10 @@ export interface AppConfig {
     co2Poll: number;
     /** Persistencia de presión de CO2 en `co2.historic` (ms). */
     co2Persist: number;
+    /** Muestreo del UPS (ABB DPA UPScale) por Modbus + emisión WebSocket (ms). */
+    upsPoll: number;
+    /** Persistencia del UPS en `ups.historic` (ms). */
+    upsPersist: number;
     /** Foto + lectura del LCD del tanque de oxígeno líquido y persistencia en `oxigeno.liquid` (ms). */
     liquidCapture: number;
     /** Re-emisión periódica del estado de combustible por WebSocket (ms). */
@@ -85,6 +89,7 @@ export interface AppConfig {
     cisterna: ModbusDeviceConfig;
     oxigeno: ModbusDeviceConfig;
     co2: ModbusDeviceConfig;
+    ups: ModbusDeviceConfig;
   };
   co2: {
     /** Webhook (POST JSON) al que se avisa la baja presión de CO2; vacío = sólo log. */
@@ -165,6 +170,8 @@ export default (): AppConfig => ({
     oxygenPersist: int(process.env.INT_OXYGEN_PERSIST, 300_000),
     co2Poll: int(process.env.INT_CO2_POLL, 1000),
     co2Persist: int(process.env.INT_CO2_PERSIST, 300_000),
+    upsPoll: int(process.env.INT_UPS_POLL, 5000),
+    upsPersist: int(process.env.INT_UPS_PERSIST, 300_000),
     liquidCapture: int(process.env.INT_LIQUID_CAPTURE, 900_000),
     fuelBroadcast: int(process.env.INT_FUEL_BROADCAST, 5000),
     fuelStale: int(process.env.INT_FUEL_STALE, 10_000),
@@ -216,6 +223,12 @@ export default (): AppConfig => ({
       host: str(process.env.CO2_HOST, '192.168.90.31'),
       port: int(process.env.CO2_PORT, 502),
       unitId: int(process.env.CO2_UNIT, 1),
+    },
+    ups: {
+      name: 'ups',
+      host: str(process.env.UPS_HOST, '192.168.90.68'),
+      port: int(process.env.UPS_PORT, 502),
+      unitId: int(process.env.UPS_UNIT, 1),
     },
   },
   co2: {

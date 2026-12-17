@@ -15,6 +15,7 @@ import { Server } from 'socket.io';
  *  - `pressure`: presiones de oxígeno (ambos sensores juntos)
  *  - `liquid`: nivel del tanque de oxígeno líquido (kg), cada captura de cámara
  *  - `co2`: presión de CO2 de Ramos (ambos canales juntos, con corriente y estado)
+ *  - `ups`: estado del UPS (resumen + módulos de potencia), cada `upsPoll` y al cambiar el estado
  *  - `fuel`: nivel de combustible (%) de los grupos electrógenos G2/G3, al cambiar y cada `fuelBroadcast`
  *
  * Nota: usa socket.io; el frontend debe conectarse con un cliente soc.io.
@@ -36,6 +37,7 @@ export class AlertGateway implements OnGatewayInit {
       | 'pressure'
       | 'liquid'
       | 'co2'
+      | 'ups'
       | 'fuel',
     payload: unknown,
   ): void {

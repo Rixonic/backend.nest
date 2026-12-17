@@ -26,6 +26,8 @@ export const envValidationSchema = Joi.object({
   INT_OXYGEN_PERSIST: Joi.number().positive().optional(),
   INT_CO2_POLL: Joi.number().positive().optional(),
   INT_CO2_PERSIST: Joi.number().positive().optional(),
+  INT_UPS_POLL: Joi.number().positive().optional(),
+  INT_UPS_PERSIST: Joi.number().positive().optional(),
   INT_LIQUID_CAPTURE: Joi.number().positive().optional(),
   INT_FUEL_BROADCAST: Joi.number().positive().optional(),
   INT_FUEL_STALE: Joi.number().positive().optional(),
@@ -50,6 +52,9 @@ export const envValidationSchema = Joi.object({
   CO2_PORT: Joi.number().port().optional(),
   CO2_UNIT: Joi.number().positive().optional(),
   CO2_ALERT_WEBHOOK_URL: Joi.string().allow('').optional(),
+  UPS_HOST: Joi.string().optional(),
+  UPS_PORT: Joi.number().port().optional(),
+  UPS_UNIT: Joi.number().positive().optional(),
 
   // Medidores de combustible de grupos electrógenos (push ASCII por TCP)
   FUEL_G2_HOST: Joi.string().optional(),
